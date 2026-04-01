@@ -1,0 +1,25 @@
+{
+  "critical_paths": [
+    {
+      "pattern": "src/payment.*",
+      "description": "Any change to the payment service requires extremely high safety. Avoid exposing tokens, validate all inputs, and do not remove error handling blocks.",
+      "severity": "high"
+    },
+    {
+      "pattern": "src/security.*",
+      "description": "Changes to security or authentication controllers. Must ensure correct hashing, session handling, and no vulnerable code points.",
+      "severity": "high"
+    },
+    {
+      "pattern": ".*\\.config",
+      "description": "Configuration files. Changes should be evaluated to ensure no sensitive constants are exposed.",
+      "severity": "medium"
+    }
+  ],
+  "general_rules": [
+    "No hardcoded passwords or secrets.",
+    "Do not leave console.log or print statements for debugging.",
+    "Variables should have descriptive names.",
+    "If a high severity path is changed and the change is unsafe, score must be below 50."
+  ]
+}

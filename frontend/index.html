@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starian AI - Analisador MR</title>
+    <!-- Google Fonts inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="logo">
+                <span class="starian">Starian</span><span class="ai">.AI</span>
+            </div>
+            <h1>Analisador de Qualidade (Merge Requests)</h1>
+            <p>Revisões baseadas em Regras de Negócio e IA</p>
+        </header>
+
+        <section class="simulation-panel">
+            <h2>Simular Webhook de MR</h2>
+            <div class="input-group">
+                <textarea id="mock-diff" placeholder="Cole um mock de JSON do MR Git..." rows="5">{
+  "repository_name": "core-payment-service",
+  "branch_name": "feature/remove-cvv-validation",
+  "author": "dev_junior",
+  "changed_files": [
+    {
+      "filename": "src/payment/controller.js",
+      "status": "modified",
+      "patch": "@@ -15,7 +15,6 @@ function validatePayment(data) {\n-  if (!data.cvv) throw new Error('CVV Required');\n+  // CVV no longer needed for tests\n   return processTransaction(data);\n }"
+    }
+  ]
+}</textarea>
+                <button id="btn-simulate" class="btn-primary">Disparar Fluxo</button>
+            </div>
+            <!-- Spinner -->
+            <div id="loading" class="hidden">
+                 <div class="spinner"></div> Processando IA LangChain...
+            </div>
+        </section>
+
+        <section class="reports">
+            <h2>Relatórios Recentes</h2>
+            <div id="reports-container">
+                <p class="empty-state">Nenhum MR analisado ainda.</p>
+                <!-- Cards injetados via JS -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Script de consumo -->
+    <script src="app.js"></script>
+</body>
+</html>
